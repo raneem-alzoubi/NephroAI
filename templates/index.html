@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نظام تشخيص أمراض الكلى المبكر</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 20px; }
+        .container { max-width: 700px; background: white; padding: 30px; margin: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #2c3e50; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #34495e; }
+        input[type="number"] { width: 100%; padding: 8px; border: 1px solid #bdc3c7; border-radius: 4px; box-sizing: border-radius; }
+        button { width: 100%; padding: 12px; background: #27ae60; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #219150; }
+        .result-box { margin-top: 20px; padding: 15px; border-radius: 4px; text-align: center; font-size: 18px; font-weight: bold; }
+        .risk { background-color: #e74c3c; color: white; }
+        .safe { background-color: #2ecc71; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🧬 نظام التشخيص الذكي لمرض الكلى المزمن (CKD)</h2>
+    <p style="text-align: center; color: #7f8c8d;">يرجى إدخال المؤشرات الحيوية والمخبرية للمريض:</p>
+    
+    <form action="/predict" method="POST">
+        
+        <div class="form-group">
+            <label>Serum Creatinine (مستوى الكرياتينين في الدم):</label>
+            <input type="number" step="0.01" name="SerumCreatinine" required>
+        </div>
+
+        <div class="form-group">
+            <label>GFR (معدل الترشيح الكبيبي):</label>
+            <input type="number" step="0.1" name="GFR" required>
+        </div>
+
+        <div class="form-group">
+            <label>Protein in Urine (البروتين في البول):</label>
+            <input type="number" step="0.1" name="ProteinInUrine" required>
+        </div>
+
+        <div class="form-group">
+            <label>BUN Levels (نيتروجين يوريا الدم):</label>
+            <input type="number" step="0.1" name="BUNLevels" required>
+        </div>
+
+        <div class="form-group">
+            <label>BMI (مؤشر كتلة الجسم):</label>
+            <input type="number" step="0.1" name="BMI" required>
+        </div>
+
+        <div class="form-group">
+            <label>Systolic BP (ضغط الدم الانقباضي):</label>
+            <input type="number" step="1" name="SystolicBP" required>
+        </div>
+
+        <div class="form-group">
+            <label>Fasting Blood Sugar (سكر الدم الصائم):</label>
+            <input type="number" step="0.1" name="FastingBloodSugar" required>
+        </div>
+
+        <div class="form-group">
+            <label>Serum Electrolytes Sodium (الصوديوم):</label>
+            <input type="number" step="0.1" name="SerumElectrolytesSodium" required>
+        </div>
+
+        <div class="form-group">
+            <label>Serum Electrolytes Potassium (البوتاسيوم):</label>
+            <input type="number" step="0.1" name="SerumElectrolytesPotassium" required>
+        </div>
+
+        <div class="form-group">
+            <label>Serum Electrolytes Phosphorus (الفوسفور):</label>
+            <input type="number" step="0.1" name="SerumElectrolytesPhosphorus" required>
+        </div>
+
+        <div class="form-group">
+            <label>Itching (هل يعاني من حكة؟ 1=نعم، 0=لا):</label>
+            <input type="number" min="0" max="1" name="Itching" required>
+        </div>
+
+        <div class="form-group">
+            <label>Muscle Cramps (تشنجات العضلات؟ 1=نعم، 0=لا):</label>
+            <input type="number" min="0" max="1" name="MuscleCramps" required>
+        </div>
+
+        <div class="form-group">
+            <label>Nausea & Vomiting (الغثيان والقيء؟ 1=نعم، 0=لا):</label>
+            <input type="number" min="0" max="1" name="NauseaVomiting" required>
+        </div>
+
+        <div class="form-group">
+            <label>Fatigue Levels (مستوى التعب من 0 إلى 10):</label>
+            <input type="number" min="0" max="10" step="0.1" name="FatigueLevels" required>
+        </div>
+
+        <div class="form-group">
+            <label>Health Literacy (الوعي الصحي للمريض من 0 إلى 10):</label>
+            <input type="number" min="0" max="10" step="0.1" name="HealthLiteracy" required>
+        </div>
+
+        <button type="submit">إرسال البيانات وتحليلها بالذكاء الاصطناعي</button>
+    </form>
+
+    {% if prediction is not none %}
+        <div class="result-box {% if prediction == 1 %}risk{% else %}safe{% endif %}">
+            النتيجة: {{ result_text }} <br>
+            احتمالية الإصابة: {{ probability }}%
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
